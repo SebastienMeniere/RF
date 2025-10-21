@@ -1,0 +1,91 @@
+{
+  "experiment_name": "exp4_depth_maxfeatures",
+  "description": "Joint depth and max-features sweep to map under/overfitting regimes",
+  "output": {
+    "results_dir": "results",
+    "filename_template": "exp4_depth_maxfeatures_{dataset}.csv"
+  },
+  "data": {
+    "datasets": [
+      {
+        "name": "breast_cancer",
+        "loader": {
+          "type": "sklearn",
+          "module": "sklearn.datasets",
+          "function": "load_breast_cancer"
+        },
+        "target": "target"
+      },
+      {
+        "name": "adult",
+        "loader": {
+          "type": "csv",
+          "path": "datasets/adult/adult.csv"
+        },
+        "target": "income"
+      },
+      {
+        "name": "digits",
+        "loader": {
+          "type": "sklearn",
+          "module": "sklearn.datasets",
+          "function": "load_digits"
+        },
+        "target": "target"
+      }
+    ],
+    "missing_threshold": 0.3
+  },
+  "cross_validation": {
+    "n_splits": 5,
+    "n_repeats": 1,
+    "random_state": 42,
+    "shuffle": true
+  },
+  "random_state_policy": {
+    "base_seed": 1337,
+    "per_dataset_offset": 100000,
+    "per_repeat_offset": 10000,
+    "per_fold_offset": 1000,
+    "per_param_offset": 211
+  },
+  "model_defaults": {
+    "bootstrap": true,
+    "max_samples": null,
+    "criterion": "gini",
+    "n_estimators": 200,
+    "max_features": "sqrt",
+    "n_jobs": -1,
+    "oob_score": true,
+    "class_weight": null
+  },
+  "parameter_grid": {
+    "max_depth": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12,
+      16,
+      null
+    ],
+    "max_features": [
+      1,
+      "log2",
+      "sqrt",
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "f1_macro",
+    "oob_score",
+    "fit_time",
+    "predict_time"
+  ]
+}

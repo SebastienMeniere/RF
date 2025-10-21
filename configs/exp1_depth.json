@@ -1,0 +1,81 @@
+{
+  "experiment_name": "exp1_depth",
+  "description": "Depth sweep with fixed forest size and feature subsampling",
+  "output": {
+    "results_dir": "results",
+    "filename_template": "exp1_depth_{dataset}.csv"
+  },
+  "data": {
+    "datasets": [
+      {
+        "name": "breast_cancer",
+        "loader": {
+          "type": "sklearn",
+          "module": "sklearn.datasets",
+          "function": "load_breast_cancer"
+        },
+        "target": "target"
+      },
+      {
+        "name": "adult",
+        "loader": {
+          "type": "csv",
+          "path": "datasets/adult/adult.csv"
+        },
+        "target": "income"
+      },
+      {
+        "name": "digits",
+        "loader": {
+          "type": "sklearn",
+          "module": "sklearn.datasets",
+          "function": "load_digits"
+        },
+        "target": "target"
+      }
+    ],
+    "missing_threshold": 0.3
+  },
+  "cross_validation": {
+    "n_splits": 5,
+    "n_repeats": 3,
+    "random_state": 42,
+    "shuffle": true
+  },
+  "random_state_policy": {
+    "base_seed": 1337,
+    "per_fold_offset": 97,
+    "per_param_offset": 211
+  },
+  "model_defaults": {
+    "bootstrap": true,
+    "max_samples": null,
+    "criterion": "gini",
+    "n_estimators": 200,
+    "max_features": "sqrt",
+    "n_jobs": -1,
+    "oob_score": true,
+    "class_weight": null
+  },
+  "parameter_grid": {
+    "max_depth": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12,
+      16,
+      24,
+      null
+    ]
+  },
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "f1_macro",
+    "oob_score",
+    "fit_time",
+    "predict_time"
+  ]
+}
